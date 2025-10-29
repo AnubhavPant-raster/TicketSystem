@@ -1,1 +1,867 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+.sidebar {
+  position: fixed;
+  top: 60px; 
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 60px); 
+  background-color: #34495e;
+  color: white;
+  padding: 20px;
+  transition: width 0.3s;
+}
+
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #000000;
+  --btn-bg: #007bff;
+  --btn-text: #ffffff;
+}
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+/* body.dark-mode,
+body.dark-mode * {
+  background-color: #070232 !important;
+  color: #ffffff !important;
+} */
+
+body.dark-mode .label-create label{
+  background-color: white !important;
+}
+
+body.dark-mode .label-create.create-username input.form-control{
+  color: white !important;
+}
+
+body.dark-mode .ticket-box{
+  background-color: black !important;
+}
+
+body.dark-mode .label-create span{
+  background-color: white !important;
+}
+
+body.dark-mode .app-container{
+  background-color: black !important;
+}
+
+body.dark-mode .view-area{
+  background-color: #000000 !important;
+}
+
+body.dark-mode .sidebar-container button{
+  background-color: white !important;
+  color: #000000 !important;
+  font-weight: bold;
+}
+
+body.dark-mode .main-content{
+  background-color: black !important;
+}
+
+body.dark-mode h2{
+  color:rgb(243, 70, 70) !important;
+}
+
+body.dark-mode .table th{
+  background-color: #196619 !important;
+}
+
+body.dark-mode .signup-text {
+  padding: 5px 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+/* body.dark-mode .row{
+  background: #070232 !important;
+} */
+
+body.dark-mode .col-md-4{
+  background: #070232 !important;
+}
+
+body.dark-mode .modal-body{
+  background-color: white !important;
+}
+
+body.dark-mode .modal-title{
+  color:#000000 !important;
+}
+
+body.dark-mode .client-label{
+  color: #00ff00 !important;
+}
+
+body.dark-mode {
+  --bg-color: #212529 !important;
+  --text-color: #f8f9fa !important;
+  --sidebar-bg: #333 !important;
+  --sidebar-text: #ffffff !important;
+  --btn-bg: #444 !important;
+  --btn-text: #ffffff !important;
+}
+
+body.dark-mode .sidebar button {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .sidebar-btn {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .registration-card,
+body.dark-mode .registration-card * {
+  background-color: #013220 !important; 
+  border-color: #00ff00 !important;      
+}
+
+
+body.dark-mode nav.sidebar a img.image {
+  background-color: transparent !important;
+  background-image: none !important;
+  filter: none !important;
+  color: inherit !important;
+}
+
+body.dark-mode .registration-card .btn-register {
+  background: #3498db !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .registration-card .btn-register:hover {
+  background: #2980b9 !important;
+}
+
+
+body.dark-mode .login{
+  background-color: #e3e9e7 !important;  
+}
+
+body.dark-mode .btn{
+  background-color: #2c3e50 !important;  
+}
+
+
+body.dark-mode .top-navbar{
+  background-color: #2c3e50 !important;
+}
+
+body.dark-mode .btn-primary {
+  background-color: #4a90e2 !important;
+  border-color: #4a90e2 !important;
+}
+
+body.dark-mode .btn-success {
+  background-color: #28a745 !important;
+  border-color: #28a745 !important;
+}
+
+body.dark-mode .btn-dark {
+  background-color: #555555 !important;
+  border-color: #555555 !important;
+}
+
+body.dark-mode .logo img{
+  background-color: #2c3e50 !important;
+}
+
+body.dark-mode .errorMessage{
+  color: red !important;
+}
+
+
+body.dark-mode .btn:hover{
+  background-color: #2167b7 !important;  
+}
+
+body.dark-mode .text-danger{
+  color: red !important;
+  background-color: white !important;
+}
+
+body.dark-mode .form-label{
+  color: black !important;
+  background-color: #ffffff !important;
+}
+
+body.dark-mode .login-title{
+  background-color: #e3e9e7 !important; 
+  color:#000000 !important; 
+}
+
+body.dark-mode .login-group{
+  background-color: #e3e9e7 !important; 
+}
+
+/* body.dark-mode .d-grid{
+  background: white !important;
+} */
+
+body.dark-mode .menu-item i{
+  background: black !important;
+}
+
+
+body.dark-mode .login-danger{
+  color: red !important;
+  background-color: #e3e9e7 !important;
+}
+
+body.dark-mode input {
+  color: #090909 !important;
+  border-color: #ced4da !important;
+  box-shadow: none !important;
+}
+
+body.dark-mode .login-form{
+  background-color: white !important; 
+}
+
+body.dark-mode .eng-label{
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .remarks::placeholder{
+  color: #c4bbbb !important;
+}
+
+body.dark-mode .btn-detail{
+  .btn-filled-blue{
+    background: #007bff !important;
+  }
+
+  .btn-red{
+    background: red !important;
+  }
+}
+
+body.dark-mode .login-control{
+  color:#ffffff !important;
+}
+
+body.dark-mode .login-control::placeholder {
+  color: #ffffff;
+  opacity: 0.7; 
+}
+
+body.dark-mode{
+  color: white !important; 
+}
+
+body.dark-mode .login-form{
+  background-color: #e3e9e7 !important; 
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  /* background-color: var(--bg-color) !important; */
+  color: var(--text-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.body-dark-mode .theme-toggle{
+  background-color: #1e293b !important;
+}
+
+.theme-toggle-container {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  border: 2px solid red;
+  background-color: rgba(255, 0, 0, 0.2);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 20px;
+}
+
+
+body.dark-mode .create-ticket-wrapper .ticket-card {
+  background-color: #e3e9e7 !important;  
+  color: #ffffff !important;              
+  padding: 20px;                           
+  border-radius: 8px;                      
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); 
+}
+
+body.dark-mode .ticket-header{
+  background-color: #e3e9e7 !important;
+}
+body.dark-mode .ticket-header h2{
+  background-color: #e3e9e7 !important;
+  color:#000000 !important;  
+}
+
+body.dark-mode .ticket-header p{
+  background-color: #e3e9e7 !important;
+  color:#000000 !important;  
+}
+
+body.dark-mode .ticket-form{
+  background-color: hsl(160, 12%, 90%) !important;
+}
+
+body.dark-mode .form-field{
+  background-color: #e3e9e7 !important;
+  color:#000000 !important;  
+}
+
+body.dark-mode .form-field label{
+  background-color: #e3e9e7 !important;
+  color:#000000 !important;  
+}
+
+body.dark-mode .form-field span{
+  background-color: #e3e9e7 !important;
+  color:#000000 !important;  
+}
+
+body.dark-mode .form-error{
+  background-color: #e3e9e7 !important;
+  color:#e82b2b !important; 
+  font-weight: bold; 
+}
+
+body.dark-mode .ticket-form button{
+  background-color: #2e886a !important;  
+}
+
+body.dark-mode .error-text{
+  background-color: #e3e9e7 !important;
+  color: black !important;
+}
+
+body.dark-mode .ticket-form button:hover{
+  background-color: #3437e6 !important;  
+}
+
+body.dark-mode .theme-slider{
+  background-color: white !important;
+}
+
+body.dark-mode input::placeholder{
+  color: #e3e9e7 !important;
+}
+
+body.dark-mode .user-card{
+  background: #e3e9e7 !important;
+}
+
+body.dark-mode .form-title{
+  background: #e3e9e7 !important;
+}
+
+body.dark-mode .form-group{
+  background: #000000 !important;
+}
+
+/* body.dark-mode #username{
+  background: #000000 !important;
+} */
+
+body.dark-mode #email{
+  background: #000000 !important;
+}
+
+body.dark-mode .engineer-card{
+  background: #e3e9e7 !important;
+}
+
+body.dark-mode .view-area{
+  background-color: #070232 !important;
+}
+
+body.dark-mode .engineerForm{
+  background: #e3e9e7 !important;
+}
+
+body.dark-mode .form-group{
+  background: #e3e9e7 !important;
+
+  label{
+    background: #e3e9e7 !important;
+    color: #000000 !important;
+  }
+}
+
+body.dark-mode .form-group #email{
+  color: #ffffff !important;
+
+}
+
+body.dark-mode #password{
+  background: #000000 !important;
+}
+
+body.dark-mode #organization{
+  background: #000000 !important;
+}
+
+body.dark-mode .user-card label{
+  background: #e3e9e7 !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .form-title{
+  color: #000000 !important;
+}
+
+body.dark-mode .user-form{
+  background: #e3e9e7 !important;
+}
+
+body.dark-mode .content{
+  background-color: #000000 !important;
+}
+
+body.dark-mode .noTickets{
+  color: #ffffff !important;
+}
+
+body.dark-mode .pending-filter{
+  background-color: #000000 !important;
+}
+
+body.dark-mode .pending-filter1{
+  background-color: #000000 !important;
+}
+
+body.dark-mode .login-link{
+  background: #e3e9e7 !important;
+  color: #000000 !important;
+  a{
+    background: #e3e9e7 !important;
+    color: #1e33aa !important;
+  }
+}
+
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #007bff;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.sidebar {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .table-bordered{
+  th{
+    background-color: black !important;
+    color:white !important;
+  }
+}
+
+button {
+  background-color: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .container.my-5 h2 {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .container.my-5 .form-select.filter-dropdown {
+  background-color: #787878 !important;
+  color: #ffffff !important;
+  border: 1px solid #555 !important;
+}
+
+body.dark-mode .table-light{
+  th{
+    background-color: white !important;
+    color: black !important;
+  }
+}
+
+body.dark-mode .no-ticket{
+  color: white !important;
+}
+
+body.dark-mode .table-responsive {
+  background-color: #ffffff !important;
+  color: #e0e0e0 !important;
+  border:5px solid white;
+}
+
+
+body.dark-mode .container.my-5 .table thead {
+  background-color: #444 !important;
+  color: #ffffff !important;
+  border:3px solid white;
+}
+
+
+body.dark-mode .container.my-5 .table th,
+body.dark-mode .container.my-5 .table td {
+  border-color: #555 !important;
+  border: 3px solid white;
+}
+
+body.dark-mode .thead-light{
+  color: white !important;
+}
+
+
+body.dark-mode .container.my-5 .badge.bg-warning {
+  background-color: #ffc107 !important;
+  color: #000000 !important;
+}
+
+body.dark-mode .container.my-5 .badge.bg-success {
+  background-color: #28a745 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .container.my-5 .badge.bg-dark {
+  background-color: #343a40 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .user-profile-dashboard{
+  background-color: #000000 !important;
+}
+
+
+
+body.dark-mode .container-profile{
+  background-color: #070232 !important;
+}
+
+body.dark-mode .container-fluid{
+  filter: none !important; 
+  mix-blend-mode: normal !important;
+  color: inherit !important;
+}
+
+body.dark-mode .container-fluid button{
+  color:white !important;
+}
+
+body.dark-mode .buttons{
+  background-color:#070232 !important;
+}
+
+
+
+body.dark-mode .profile-row{
+  background-color: #000000 !important;
+}
+
+body.dark-mode .container.my-5 .btn-outline-primary {
+  background-color: transparent !important;
+  color: #007bff !important;
+  border-color: #007bff !important;
+}
+body.dark-mode .container.my-5 .btn-outline-primary:hover {
+  background-color: #007bff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .container.my-5 .btn-outline-danger {
+  background-color: transparent !important;
+  color: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+body.dark-mode .container.my-5 .btn-outline-danger:hover {
+  background-color: #dc3545 !important;
+  color: #ffffff !important;
+}
+
+
+body.dark-mode .container.my-5 .text-muted {
+  color: #999999 !important;
+}
+
+body.dark-mode .container.my-5 .text-center{
+  background-color: wheat !important;
+}
+
+body.dark-mode .container.my-5 {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0 !important;               
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .container.my-5 h2 {
+  background: #070232 !important;
+}
+
+
+body.dark-mode .container1 {
+  background-color: #1e1e1e !important; 
+  color: #e0e0e0 !important;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+body.dark-mode .container .page-title {
+  background: none !important;
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .container1 .card {
+  background-color: #2c2c2c !important;
+  border: 1px solid #444 !important;
+}
+
+body.dark-mode .container-profile .card-body-all {
+  background: linear-gradient(135deg, #1e3c72, #2a5298) !important;
+}
+
+body.dark-mode .container-profile .card-body-all h3{
+  background: linear-gradient(135deg, #1e3c72, #2a5298) !important;
+}
+
+body.dark-mode .container-profile .card-body-all h5{
+  background: linear-gradient(135deg, #1e3c72, #2a5298) !important;
+}
+
+body.dark-mode .container-profile .pending-card{
+  background: linear-gradient(135deg, #ffb347, #ffcc33) !important;
+}
+
+body.dark-mode .container-profile .card-body-pending h3{
+  background: linear-gradient(135deg, #ffb347, #ffcc33) !important;
+}
+body.dark-mode .container-profile .card-body-pending h5{
+  background: linear-gradient(135deg, #ffb347, #ffcc33) !important;
+}
+
+body.dark-mode .container-profile .card-body-pending{
+  background: linear-gradient(135deg, #ffb347, #ffcc33) !important;
+}
+
+body.dark-mode .animated-title{
+  color: #ffffff !important;
+}
+
+body.dark-mode .container-profile .card-body-completed{
+  background: linear-gradient(135deg, #11998e, #38ef7d) !important;
+}
+
+body.dark-mode .container-profile .card-body-completed h5{
+  background: linear-gradient(135deg, #11998e, #38ef7d) !important;
+}
+
+body.dark-mode .container-profile .card-body-completed h3{
+  background: linear-gradient(135deg, #11998e, #38ef7d) !important;
+}
+
+body.dark-mode .menu-container{
+  background: rgba(53, 52, 52, 0) !important;
+}
+
+body.dark-mode .input-control::placeholder{
+  color: #000000 !important;
+  opacity:1;
+}
+
+body.dark-mode .container1 .form-control1 {
+  background-color: #333 !important;
+  color: #e0e0e0 !important;
+  border: 1px solid #555 !important;
+}
+
+body.dark-mode .container.my-5 {
+  margin: 20px auto !important; 
+  max-width: 800px;
+}
+
+
+
+body.dark-mode .container1 .btn.btn-success {
+  background-color: #007bff !important; 
+  border-color: #007bff !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .container1 .btn.btn-success:hover {
+  background-color: #0056b3 !important; 
+  border-color: #0056b3 !important;
+}
+
+
+body.dark-mode .container1 .btn.btn-secondary {
+  background-color: #dc3545 !important; 
+  border-color: #dc3545 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .container1 .btn.btn-secondary:hover {
+  background-color: #c82333 !important; 
+  border-color: #bd2130 !important;
+}
+
+body.dark-mode .all{
+ background-color: #0056b3 !important;
+}
+
+body.dark-mode .pending{
+  background-color: #ffc107 !important;
+}
+
+body.dark-mode .complete{
+  background-color: rgba(25,135,84) !important;
+}
+
+body.dark-mode .container1 .text-muted {
+  color: #888888 !important;
+}
+
+
+
+body.dark-mode .container.my-5 h2 {
+  color: #cd4d4d !important;
+}
+
+body.dark-mode .ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #2c2c2c !important;
+  color: #e0e0e0 !important;
+  margin-bottom: 20px;
+}
+
+body.dark-mode .ticket-table thead {
+  background-color: #3a3a3a !important;  
+  color: #ffffff !important;
+}
+
+body.dark-mode .ticket-table th,
+body.dark-mode .ticket-table td {
+  padding: 12px;
+  border: 1px solid #444 !important;
+  text-align: left;
+}
+
+body.dark-mode .ticket-table tbody tr:hover {
+  background-color: #3a3a3a !important;
+  cursor: pointer;
+}
+
+body.dark-mode .client-body{
+  th{
+    background-color: white !important;
+    color: black !important;
+  }
+}
+
+body.dark-mode .company-name{
+  color: black !important;
+}
+
+body.dark-mode .modal-body .form-control{
+  color: white !important;
+  background-color: black !important;
+}
+
+/* body.dark-mode .client-company{
+  input{
+    background-color: white !important;
+  }
+} */
+
+body.dark-mode .ticket-table .badge {
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+body.dark-mode .ticket-table .badge.badge-warning {
+  background-color: #ffc107 !important; 
+  color: #000000 !important;
+}
+
+ 
+
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;}

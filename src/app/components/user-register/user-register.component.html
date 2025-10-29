@@ -1,0 +1,96 @@
+<div class="registration-container d-flex justify-content-center align-items-center vh-100 mt-5">
+  <div class="registration-card user-card shadow-lg p-4 rounded text-center">
+    
+    <h2 class="form-title mb-4">Sign-Up</h2>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-3">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="userForm" (ngSubmit)="registerUser()" class="user-form">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-user"></i></span>
+          <input type="text" id="username" formControlName="username" class="form-control login-control" placeholder="Enter username" />
+        </div>
+        <small class="error-text" *ngIf="userForm.controls['username'].invalid && userForm.controls['username'].touched">
+          Min 3 characters required
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+          <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter your email" />
+        </div>
+        <small class="error-text" *ngIf="userForm.controls['email'].invalid && userForm.controls['email'].touched">
+          Enter a valid email
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-lock"></i></span>
+          <input type="password" id="password" formControlName="password" class="form-control login-control" placeholder="Create a password" />
+        </div>
+        <small class="error-text" *ngIf="userForm.controls['password'].invalid && userForm.controls['password'].touched">
+          Min 6 characters required
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-lock"></i></span>
+          <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control login-control" placeholder="Confirm password" />
+        </div>
+        <small class="error-text" *ngIf="userForm.hasError('mismatch') && (userForm.get('confirmPassword')?.touched || submitted)">
+          Passwords do not match
+        </small>
+        
+      </div>
+
+      <div class="form-group">
+        <label for="organization">Organization</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-building"></i></span>
+          <select id="organization" formControlName="organization" class="form-select login-control">
+            <option value="" disabled selected>Select an organization</option>
+            <option *ngFor="let org of organizations" [value]="org.organization">
+              {{ org.organization }}
+            </option>
+          </select>
+        </div>
+        <small class="error-text" *ngIf="userForm.controls['organization'].invalid && userForm.controls['organization'].touched">
+          Please select an organization
+        </small>
+      </div>
+
+
+      
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-user-tag"></i></span>
+          <select id="role" formControlName="role" class="form-select login-control">
+            <option value="" disabled selected>Select a role</option>
+            <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+          </select>
+        </div>
+        <small class="error-text" *ngIf="userForm.controls['role'].invalid && userForm.controls['role'].touched">
+          Please select a role
+        </small>
+      </div>
+      
+
+      <button type="submit" class="btn btn-success btn-register w-100 mt-2" [disabled]="userForm.invalid">
+        Sign Up
+      </button>
+    </form>
+  </div>
+</div>

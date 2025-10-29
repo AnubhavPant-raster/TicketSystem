@@ -1,0 +1,26 @@
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 80px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: none;
+  background-color: var(--menu-btn-bg, #f8f9fa);
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.menu-item:hover {
+  background-color: var(--menu-btn-hover-bg, #e9ecef);
+}
+
+.logout {
+  color: red;
+}

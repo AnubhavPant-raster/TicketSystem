@@ -1,0 +1,69 @@
+<div class="container-profile">
+  <h2 class="user-profile-dashboard text-center mb-4">User Dashboard</h2>
+
+  <div class="row g-4">
+    
+    <div class="col-md-4">
+      <div class="card card-custom shadow-lg">
+        <div class="card-body-all text-center">
+          <h5>All Tickets</h5>
+          <h3 #allCounter class="counter">{{ displayedAllCount }}</h3>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="col-md-4">
+      <div class="card card-custom shadow-lg pending-card">
+        <div class="card-body-pending text-center">
+          <h5>Pending Tickets</h5>
+          <h3 #pendingCounter class="counter">{{ displayedPendingCount }}</h3>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="col-md-4">
+      <div class="card card-custom shadow-lg completed-card">
+        <div class="card-body-completed text-center">
+          <h5>Completed Tickets</h5>
+          <h3 #completedCounter class="counter">{{ displayedCompletedCount }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-custom shadow-lg closed-card">
+        <div class="card-body-completed text-center">
+          <h5>Closed Tickets</h5>
+          <h3 #closedCounter class="counter">{{ displayedClosedCount }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container d-flex justify-content-center align-items-center mt-5 flex-wrap">
+    <div class="chart-wrapper me-4">
+      <canvas #donutChart></canvas>
+    </div>
+  
+    <div class="chart-legend ms-4">
+      <div class="legend-item mb-2">
+        <span class="legend-box pending me-2"></span>
+        <strong>PENDING</strong> ({{ displayedPendingCount }})
+      </div>
+      <div class="legend-item mb-2">
+        <span class="legend-box completed me-2"></span>
+        <strong>COMPLETED</strong> ({{ displayedCompletedCount }})
+      </div>
+      <div class="legend-item">
+        <span class="legend-box closed me-2"></span>
+        <strong>CLOSED</strong> ({{ displayedClosedCount }})
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  
+</div>

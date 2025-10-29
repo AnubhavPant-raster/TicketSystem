@@ -1,0 +1,71 @@
+.ticket-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.ticket-table th {
+  background-color: #2c3e50;
+  color: white;
+  padding: 12px;
+}
+
+.ticket-table td {
+  padding: 10px;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.table th {
+  background-color: #2c3e50;
+  color: white;
+  font-weight: bold;
+}
+
+.alert {
+  transition: opacity 0.5s ease-in-out;
+}
+
+
+tr{
+  border:1px solid black;
+}
+
+.table{
+  border: 3px solid black;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+.ticket-table tbody tr:hover {
+  background-color: #e0e0e0 !important;  
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.ticket-table .highlighted-row {
+  background-color: #d6eaf8 !important;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  transform: scale(1.02);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.status-pending {
+  background-color: orange;
+}
+
+.status-completed {
+  background-color: green;
+}

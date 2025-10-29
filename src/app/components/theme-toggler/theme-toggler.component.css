@@ -1,0 +1,23 @@
+.theme-toggle {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.theme-toggle:hover {
+  opacity: 0.8;
+}
+
+.theme-icon {
+  width: 30px; 
+  height: 30px;
+}
+
+
+@media(max-width:767px){
+  .theme-icon{
+    margin-right: 30px;
+  }
+}

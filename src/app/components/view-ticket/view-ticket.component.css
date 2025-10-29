@@ -1,0 +1,100 @@
+.container-view{
+  min-width: 95%;
+  padding-top: 50px;
+}
+
+h2 {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.table th {
+  background-color: #2c3e50;
+  color: white;
+  font-weight: bold;
+}
+
+.table{
+  border: 3px solid black;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+tr{
+  border:1px solid black;
+}
+
+.badge {
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+.badge.bg-warning {
+  background-color: #f39c12;
+  color: #000;
+}
+
+.badge.bg-success {
+  background-color: #28a745;
+  color: #fff;
+}
+
+.badge.bg-red {
+  background-color: #d71b0dea;
+  color: #fff;
+}
+
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+}
+
+.btn-outline-primary {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.btn-outline-primary:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-outline-danger {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+
+.dark-mode {
+  --text-color: #ffffff;
+  --table-bg: #1e1e1e;
+  --border-color: #333;
+  --header-bg: #333;
+  --hover-bg: #292929;
+  --input-bg: #333;
+}
+
+.light-mode {
+  --text-color: #000;
+  --table-bg: #fff;
+  --border-color: #ddd;
+  --header-bg: #f8f9fa;
+  --hover-bg: #f1f1f1;
+  --input-bg: #fff;
+}

@@ -1,0 +1,131 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.remarks{
+  border: 2px solid gray;
+}
+
+.btn-red{
+  background: red !important;
+}
+
+/* Card Styling */
+.card {
+  width: 600px;
+  max-width: 90%;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.1);
+  background: white;
+  text-align: left;
+}
+
+.card-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.ticket-detail{
+  padding-left: 80px;
+}
+
+.page-title{
+  /* border:2px solid black; */
+  padding-right: 70px;
+}
+
+.card-text {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+
+textarea.form-control {
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+
+.btn {
+  font-size: 1.1rem;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.btn-success {
+  background: #27ae60;
+  border: none;
+}
+
+.btn-success:hover {
+  background: #219150;
+}
+
+.btn-secondary {
+  background: #95a5a6;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background: #7f8c8d;
+}
+
+
+.text-danger {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+
+.btn-filled-blue {
+  background-color: #007bff !important; 
+  color: white !important;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn-filled-blue:hover {
+  background-color: #0056b3 !important; 
+}
+
+.btn-filled-red {
+  background-color: #dc3545 !important; 
+  color: white !important;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn-filled-red:hover {
+  background-color: #a71d2a !important; 
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+    padding: 20px;
+  }
+} 

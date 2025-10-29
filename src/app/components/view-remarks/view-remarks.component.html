@@ -1,0 +1,90 @@
+<div class="container my-5 remark">
+  <h2 class="text-center">Ticket Details</h2>
+
+  <div *ngIf="ticket">
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <th>Title</th>
+          <td *ngIf="!isEditing">{{ ticket.title }}</td>
+          <td *ngIf="isEditing">
+            <input type="text" class="form-control" [(ngModel)]="editedTitle" />
+          </td>
+        </tr>
+        <tr>
+          <th>Description</th>
+          <td *ngIf="!isEditing">{{ ticket.description }}</td>
+          <td *ngIf="isEditing">
+            <textarea class="form-control" rows="3" [(ngModel)]="editedDescription"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <th>Status</th>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-warning': ticket.status === 'PENDING',
+              'bg-success': ticket.status === 'COMPLETED',
+              'bg-danger' : ticket.status === 'CLOSED'
+            }">{{ ticket.status }}</span>
+          </td>
+        </tr>
+        <tr>
+          <th>Created At</th>
+          <td>{{ ticket.createdAt ? (ticket.createdAt | date: 'dd/MM/yyyy HH:mm:ss') : 'N/A' }}</td>
+        </tr>
+        <tr>
+          <th>Submitted At</th>
+          <td>{{ ticket.submittedAt | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+        </tr>
+        <tr>
+          <th>Engineer</th>
+          <td>{{ ticket.engineerName || 'Not Assigned' }}</td>
+        </tr>
+        <tr>
+          <th>Engineer Remarks</th>
+          <td>{{ ticket.engineerRemarks || 'No remarks available' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!ticket && !errorMessage" class="text-center my-4 text-muted">
+    Loading ticket details...
+  </div>
+  
+  <div *ngIf="errorMessage" class="alert alert-danger text-center">
+    {{ errorMessage }}
+  </div>
+  
+  
+  <div class="text-center d-flex justify-content-center gap-3">
+    <!-- <ng-container *ngIf="ticket?.status === 'PENDING' || ticket?.status === 'COMPLETED'">
+      <button 
+        *ngIf="!isEditing" 
+        class="btn btn-outline-primary"
+        (click)="enableEditing()"
+      >
+        <i class="fas fa-edit"></i> Edit Ticket
+      </button>
+
+      <div *ngIf="isEditing" class="d-flex gap-2">
+        <button 
+          class="btn btn-success"
+          (click)="saveEdits()"
+        >
+          <i class="fas fa-save"></i> Save
+        </button>
+        <button 
+          class="btn btn-secondary"
+          (click)="cancelEdits()"
+        >
+          Cancel
+        </button>
+      </div>
+    </ng-container> -->
+
+    <button class="btn btn-secondary" routerLink="/service-dashboard/view-ticket">
+      Back to Dashboard
+    </button>
+  </div>
+</div>

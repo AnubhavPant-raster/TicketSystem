@@ -1,0 +1,65 @@
+<div class="container-fluid p-0 m-0">
+  <div class="row g-0 sidebar-service">
+
+    
+    <nav class="col-md-3 col-lg-2 d-md-block bg-dark text-white sidebar collapse position-fixed p-3 service-sidebar">
+      <ul class="nav nav-pills flex-column mt-3">
+        <li class="nav-item mb-2">
+          <a routerLink="view-ticket" routerLinkActive="active" class="nav-link text-white">
+            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a routerLink="client" routerLinkActive="active" class="nav-link text-white">
+            <i class="bi bi-building me-2"></i> Organization
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a routerLink="engineer" routerLinkActive="active" class="nav-link text-white">
+            <i class="bi bi-person-lines-fill me-2"></i> Engineer
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 mt-5">
+      <div class="p-4">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+
+
+<!-- <div class="container-fluid p-0 m-0">
+  <div class="row g-0">
+    <div class="col-auto bg-dark text-white vh-100 position-fixed d-flex flex-column p-3 mt-5 service-sidebar" style="width: 240px;">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item mb-2">
+          <a routerLink="view-ticket" routerLinkActive="active" class="nav-link text-white">
+            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a routerLink="client" routerLinkActive="active" class="nav-link text-white">
+            <i class="bi bi-building me-2"></i> Client
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a routerLink="engineer" routerLinkActive="active" class="nav-link text-white">
+            <i class="bi bi-person-lines-fill me-2"></i> Engineer
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    
+    <div class="col" style="margin-left: 240px;">
+      <div class="p-4">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,22 @@
+.content {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto; 
+  min-height: 100vh;
+  background-color: #f8f9fa; 
+}
+
+.content app-pending-ticket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 10px; 
+  }
+} 

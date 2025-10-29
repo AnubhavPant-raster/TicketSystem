@@ -1,0 +1,98 @@
+<!-- <nav class="top-navbar flex-wrap align-items-center justify-content-between p-2">
+  <div class="logo">
+    <a (click)="navigateToHome()" class="d-flex align-items-center ">
+      <img
+        routerLink="/"
+        src="https://www.raster.in/img/Raster-Images-Private-Limited.svg"
+        alt="Company Logo"
+        class="img-fluid"
+        style="max-height: 40px;"
+      />
+    </a>
+  </div>
+
+  <ng-container *ngIf="!isLoggedIn && !isLoginPage() && !isCreateTicketPage()">
+    <div class="menu-container d-flex flex-wrap gap-2 div-top" *ngIf="!showNavbar">
+      <button (click)="navigateTo('/login')" class="menu-item btn btn-outline-primary btn-sm">
+        Login
+      </button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="isLoggedIn && (userRole === 'SERVICE' || userRole === 'ENGINEER')">
+    <div class="menu-container d-flex flex-wrap gap-2 div-top">
+      <button (click)="logout()" class="menu-item btn btn-outline-danger btn-sm">
+        Logout
+      </button>
+    </div>
+  </ng-container>
+
+  <div class="theme-toggler mt-2 mt-md-0">
+    <app-theme-toggler></app-theme-toggler>
+  </div>
+</nav> -->
+
+
+
+<nav class="navbar top-navbar navbar-expand-md p-2 px-3">
+
+  <div class="logo">
+    <a class="navbar-brand d-flex align-items-center" (click)="navigateToHome()">
+      <img
+        src="https://www.raster.in/img/Raster-Images-Private-Limited.svg"
+        alt="Company Logo"
+        class="img-fluid"
+        style="max-height: 40px;"
+      />
+    </a>
+  </div>
+  
+    
+
+  
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarMenu"
+    aria-controls="navbarMenu"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  
+  <div class="collapse navbar-collapse justify-content-end" id="navbarMenu">
+    <ul class="navbar-nav align-items-center gap-2">
+      <ng-container *ngIf="!isLoggedIn && !isLoginPage() && !isCreateTicketPage()">
+        <li class="nav-item">
+          <button
+            (click)="navigateTo('/login')"
+            class="btn btn-outline-primary btn"
+          >
+            Login
+          </button>
+        </li>
+      </ng-container>
+
+     
+      <ng-container *ngIf="isLoggedIn && (userRole === 'SERVICE' || userRole === 'ENGINEER')">
+        <li class="nav-item">
+          <button
+            (click)="logout()"
+            class="btn btn-outline-danger btn"
+          >
+            Logout
+          </button>
+        </li>
+      </ng-container>
+
+      
+      <li class="nav-item ms-2">
+        <app-theme-toggler></app-theme-toggler>
+      </li>
+    </ul>
+  </div>
+</nav>
+

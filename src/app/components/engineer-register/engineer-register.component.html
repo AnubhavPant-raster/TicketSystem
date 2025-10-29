@@ -1,0 +1,82 @@
+<div class="registration-container d-flex justify-content-center align-items-center vh-100">
+  <div class="registration-card engineer-card shadow-lg p-4 rounded text-center">
+    
+    <h2 class="form-title mb-4">Engineer Sign-Up</h2>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-3">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="engineerForm" (ngSubmit)="registerEngineer()" class="engineerForm">
+
+      <div class="form-group">
+        <label for="username">Engineer Name</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-user"></i></span>
+          <input type="text" id="username" formControlName="username" class="form-control" placeholder="Enter engineer name" />
+        </div>
+        <small class="error-text" *ngIf="engineerForm.controls['username'].invalid && engineerForm.controls['username'].touched">
+          Min 3 characters required
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+          <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter your email" />
+        </div>
+        <small class="error-text" *ngIf="engineerForm.controls['email'].invalid && engineerForm.controls['email'].touched">
+          Enter a valid email
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-lock"></i></span>
+          <input type="password" id="password" formControlName="password" class="form-control" placeholder="Create a password" />
+        </div>
+        <small class="error-text" *ngIf="engineerForm.controls['password'].invalid && engineerForm.controls['password'].touched">
+          Min 6 characters required
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-lock"></i></span>
+          <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Confirm password" />
+        </div>
+        <small class="error-text" *ngIf="engineerForm.hasError('mismatch') && (engineerForm.get('confirmPassword')?.touched || submitted)">
+          Passwords do not match
+        </small>
+        
+      </div>
+
+      <div class="form-group">
+        <label for="organization">Organization</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-building"></i></span>
+          <input type="text" id="organization" formControlName="organization" class="form-control" placeholder="Enter your organization" />
+        </div>
+        <small class="error-text" *ngIf="engineerForm.controls['organization'].invalid && engineerForm.controls['organization'].touched">
+          Required field
+        </small>
+        
+      </div>
+
+      <div class="form-group role-field">
+        <label>Role</label>
+        <div class="role-display text-primary fw-bold">ENGINEER</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-register w-100" [disabled]="engineerForm.invalid">
+        Sign Up
+      </button>
+    </form>
+
+    <p class="login-link mt-3">Already have an account? <a routerLink="/login" class="text-primary">Login here</a></p>
+  </div>
+</div>
+

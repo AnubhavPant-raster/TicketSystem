@@ -1,0 +1,34 @@
+<div class="sidebar-container">
+
+  <ng-container *ngIf="!isLoggedIn">
+    <button (click)="navigateTo('/user-register')" class="menu-item">
+      <i class="fas fa-user-plus"></i>
+      User Registration
+    </button>
+
+    <button (click)="navigateTo('/engineer-register')" class="menu-item">
+      <i class="fas fa-user-cog"></i>
+      Engineer Registration
+    </button>
+
+    <button (click)="navigateTo('/login')" class="menu-item">
+      <i class="fas fa-sign-in-alt"></i>
+      Login
+    </button>
+  </ng-container>
+
+  
+
+  <ng-container *ngIf="isLoggedIn && userRole === 'ENGINEER'">
+    <button (click)="navigateTo('/engineer-dashboard/pending-tickets')" class="menu-item">
+      <i class="fas fa-tasks"></i>
+      View Pending Tickets
+    </button>
+
+    <button (click)="logout()" class="menu-item logout">
+      <i class="fas fa-power-off"></i>
+      Logout
+    </button>
+  </ng-container>
+
+</div>

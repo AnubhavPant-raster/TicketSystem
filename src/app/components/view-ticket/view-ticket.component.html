@@ -1,0 +1,101 @@
+<div class="container-fluid my-5 px-3">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">View Tickets</h2>
+  </div>
+
+ 
+  <div class="row mb-3">
+    <div class="col-12 col-md-4 ms-auto">
+      <select
+        id="ticketFilter"
+        [(ngModel)]="selectedFilter"
+        (change)="onFilterChange()"
+        class="form-select"
+      >
+        <option value="ALL">All Tickets</option>
+        <option value="PENDING">Pending Tickets</option>
+        <option value="COMPLETED">Completed Tickets</option>
+        <option value="CLOSED">Closed Tickets</option>
+      </select>
+    </div>
+  </div>
+
+ 
+  <div *ngIf="filteredTickets.length > 0; else noTickets">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Description</th>
+            <th scope="col">Status</th>
+            <th scope="col">Created At</th>
+            <th scope="col">Engineer</th>
+            <th scope="col" class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ticket of paginatedTickets">
+            <td>{{ ticket.title || "N/A" }}</td>
+            <td class="text-truncate" style="max-width: 200px;">{{ ticket.description || "N/A" }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-warning text-dark': ticket.status === 'PENDING',
+                  'bg-success': ticket.status === 'COMPLETED',
+                  'bg-danger': ticket.status === 'CLOSED'
+                }"
+              >
+                {{ ticket.status === "CLOSED" ? "Closed" : ticket.status }}
+              </span>
+            </td>
+            <td>
+              {{
+                ticket.createdAt
+                  ? (ticket.createdAt | date : "dd/MM/yyyy HH:mm:ss")
+                  : "N/A"
+              }}
+            </td>
+            <td>{{ ticket.engineerName || "Not Assigned" }}</td>
+            <td class="text-center">
+              <div class="btn-group" role="group">
+                <button
+                  class="btn btn-sm btn-outline-primary"
+                  (click)="viewRemarks(ticket)"
+                  title="View Ticket"
+                >
+                  <i class="fas fa-comment-alt"></i>
+                </button>
+                <button
+                  *ngIf="ticket.status !== 'CLOSED'"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="closeTicket(ticket.id)"
+                  title="Close Ticket"
+                >
+                  <i class="fas fa-times-circle"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  
+  <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mt-3">
+    <button class="btn btn-outline-primary" (click)="goToPreviousPage()" [disabled]="currentPage === 1">
+      Previous
+    </button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-primary" (click)="goToNextPage()" [disabled]="currentPage >= (filteredTickets.length / pageSize)">
+      Next
+    </button>
+  </div>
+
+  
+  <ng-template #noTickets>
+    <h4 class="text-center text-muted">No tickets found.</h4>
+  </ng-template>
+</div>

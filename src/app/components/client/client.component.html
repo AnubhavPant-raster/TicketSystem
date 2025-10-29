@@ -1,0 +1,142 @@
+<div class="container-fluid my-5 px-3">
+  <div class="card shadow-sm">
+    <div
+      class="card-header bg-primary text-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+    >
+      <h3 class="mb-0">Organizations</h3>
+      <button
+        class="btn btn-light btn-sm"
+        data-bs-toggle="modal"
+        data-bs-target="#addClientModal"
+        title="Add Client"
+      >
+        <i class="fas fa-plus me-1"></i> Add Client
+      </button>
+    </div>
+
+    <div class="card-body p-3">
+      <div *ngIf="organizations.length > 0; else noOrgs">
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle text-nowrap">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Company Name</th>
+              </tr>
+            </thead>
+            <tbody class="client-body">
+              <tr *ngFor="let org of paginatedOrgs; let i = index">
+                <th scope="row">{{ (currentPage - 1) * pageSize + i + 1 }}</th>
+                <td>{{ org.organization }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div
+        class="d-flex flex-wrap justify-content-center justify-content-md-between align-items-center mt-3 gap-2"
+        *ngIf="organizations.length > pageSize"
+      >
+        <button
+          class="btn btn-outline-primary btn-sm"
+          (click)="changePage(-1)"
+          [disabled]="currentPage === 1"
+        >
+          Previous
+        </button>
+
+        <span class="text-center">Page {{ currentPage }} of {{ Math.ceil(organizations.length / pageSize) }}</span>
+
+        <button
+          class="btn btn-outline-primary btn-sm"
+          (click)="changePage(1)"
+          [disabled]="currentPage >= organizations.length / pageSize"
+        >
+          Next
+        </button>
+      </div>
+
+      <ng-template #noOrgs>
+        <div class="alert alert-info text-center mb-0">
+          No organizations found.
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="addClientModal"
+  tabindex="-1"
+  aria-labelledby="addClientModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="addClientModalLabel">Add Client</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <form (ngSubmit)="submitAddClient()" #clientForm="ngForm" class="row g-3">
+          <div class="col-12">
+            <label for="organization" class="company-name">Company Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="organization"
+              name="organization"
+              [(ngModel)]="newClient.organization"
+              required
+            />
+          </div>
+
+          <div class="col-12 col-md-6 direction">
+            <label for="latitude" class="form-label">Latitude</label>
+            <input
+              type="number"
+              step="any"
+              class="form-control"
+              id="latitude"
+              name="latitude"
+              [(ngModel)]="newClient.latitude"
+              required
+            />
+          </div>
+
+          <div class="col-12 col-md-6 direction">
+            <label for="longitude" class="form-label">Longitude</label>
+            <input
+              type="number"
+              step="any"
+              class="form-control"
+              id="longitude"
+              name="longitude"
+              [(ngModel)]="newClient.longitude"
+              required
+            />
+          </div>
+
+          <div class="col-12 text-end">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="clientForm.invalid"
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

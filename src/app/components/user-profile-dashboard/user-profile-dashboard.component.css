@@ -1,0 +1,141 @@
+
+.container-profile {
+  padding: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+
+.user-profile-dashboard {
+  font-size: 30px;
+  font-weight: bold;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.card-custom {
+  border-radius: 12px;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  text-transform: uppercase;
+  font-weight: bold;
+  padding: 20px;
+}
+
+
+.card-custom:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+
+.chart-wrapper {
+  width: 300px;
+  max-width: 100%;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.legend-item {
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.legend-box {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+/* Color match your chart colors */
+.legend-box.pending {
+  background-color: #ffc107; /* Yellow-ish */
+}
+
+.legend-box.completed {
+  background-color: #28a745; /* Green */
+}
+
+.legend-box.closed {
+  background-color: #dc3545; /* Red */
+}
+
+
+.card-custom {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+}
+
+
+.pending-card {
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  color: white;
+}
+
+
+.completed-card {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+}
+
+.closed-card {
+  background: linear-gradient(135deg, #991111, #ef6638);
+  color: white;
+}
+
+
+.chart-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  max-width: 600px;
+  width: 70%;
+  margin-top: 20px;
+  margin-left: 500px;
+}
+
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.counter {
+  font-size: 35px;
+  font-weight: bold;
+  animation: countUp 0.8s ease-in-out;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-container {
+    flex-direction: column; 
+    align-items: center;
+  }
+}

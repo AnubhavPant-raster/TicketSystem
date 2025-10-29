@@ -1,0 +1,52 @@
+.top-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  height: 70px;
+}
+
+.logo img {
+  height: 40px;
+  width: 200px;
+  cursor: pointer;
+}
+
+app-theme-toggler button {
+  background: transparent !important;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.theme-toggler {
+  background: none !important;
+  margin-left: 10px;
+}
+
+:root {
+  --navbar-bg: #ffffff;
+}
+
+button {
+  background: none !important;
+  border: none;
+  margin-right: 12px;
+}
+
+.menu-container {
+  margin-left: 1180px;
+  font-size: 18px;
+}
+
+.navbar .navbar-collapse {
+  background-color: inherit; 
+  padding: 10px; 
+  border-radius: 0 0 8px 8px; 
+}
+
+.navbar .navbar-nav .nav-item {
+  margin: 5px 0;
+}
