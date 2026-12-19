@@ -45,9 +45,7 @@ export class PendingTicketComponent implements OnInit, AfterViewInit {
     this.loading = true;
     const normalizedFilter = this.selectedFilter.trim().toUpperCase();
 
-    const ticketObservable = normalizedFilter === 'PENDING'
-      ? this.ticketService.getPendingTickets()
-      : this.ticketService.getMyTickets(normalizedFilter);
+    const ticketObservable = this.ticketService.getMyTickets(normalizedFilter);
 
     ticketObservable.subscribe({
       next: (tickets) => this.handleTicketResponse(tickets),
